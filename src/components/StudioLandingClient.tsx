@@ -10,7 +10,6 @@ import { ScrollProgressRail } from "@/components/ui/ScrollProgressRail";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ServicesIndexSection } from "@/components/sections/ServicesIndexSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
-import { CrmDemoSection } from "@/components/sections/CrmDemoSection";
 import { ProcessTimelineSection } from "@/components/sections/ProcessTimelineSection";
 import { TechnologyIndexSection } from "@/components/sections/TechnologyIndexSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -35,8 +34,7 @@ function LandingInner({ initialService }: { initialService?: ServiceOption }) {
       <main id="main-content">
         <HeroSection />
         <ServicesIndexSection onSelectService={handleSelectService} />
-        <SelectedWorkSection />
-        <CrmDemoSection />
+        <SelectedWorkSection onSelectService={handleSelectService} />
         <ProcessTimelineSection />
         <TechnologyIndexSection />
         <AboutSection />

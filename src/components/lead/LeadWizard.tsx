@@ -236,16 +236,16 @@ export function LeadWizard({
         className="atelier-grid-frame border border-[#161614]/15 bg-white p-7 sm:p-10"
       >
         <p className="font-mono text-[11px] text-[#1f533c]">Enquiry logged</p>
-        <h3 className="mt-2.5 text-[clamp(1.45rem,2vw,1.85rem)] font-medium tracking-[-0.02em] text-[#161614]">
-          Got it. You&apos;ll hear back within one working day.
+        <h3 className="mt-2.5 text-[clamp(1.45rem,2vw,1.85rem)] font-semibold tracking-[-0.02em] text-[#161614]">
+          Thank you — we have received your enquiry.
         </h3>
-        <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4d4c47]">
-          Your brief for{" "}
-          <strong className="font-medium text-[#161614]">
+        <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#484742]">
+          Your notes for{" "}
+          <strong className="font-semibold text-[#161614]">
             {submitted.businessName}
           </strong>{" "}
-          is logged with {STUDIO_CONFIG.name}. Keep the reference ID below to
-          check status anytime on /track.
+          have been logged with {STUDIO_CONFIG.name}. Save the reference ID below
+          to check updates anytime.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-[#161614]/12 bg-[#f7f5f0] p-5">
@@ -277,9 +277,8 @@ export function LeadWizard({
           </button>
         </div>
 
-        <p className="mt-4 font-mono text-[11px] text-[#66645e]">
-          {submitted.serviceType} · {submitted.budgetRange} ·{" "}
-          {submitted.storage === "supabase" ? "Stored in Supabase" : "Local dev preview"}
+        <p className="mt-4 text-[13.5px] text-[#615f59]">
+          {submitted.serviceType} · {submitted.budgetRange}
         </p>
 
         <div className="mt-7 flex flex-wrap gap-3">
@@ -326,12 +325,12 @@ export function LeadWizard({
               </div>
               <span
                 className={cn(
-                  "block font-mono text-[10.5px]",
+                  "block text-[12.5px]",
                   i === step
-                    ? "font-medium text-[#161614]"
+                    ? "font-semibold text-[#161614]"
                     : i < step
-                      ? "text-[#4d4c47]"
-                      : "text-[#7f7c75]"
+                      ? "text-[#484742]"
+                      : "text-[#77746d]"
                 )}
               >
                 {label}
@@ -438,7 +437,7 @@ export function LeadWizard({
                     <div>
                       <label
                         htmlFor={`${baseId}-businessName`}
-                        className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                        className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                       >
                         Company or project name *
                       </label>
@@ -461,7 +460,7 @@ export function LeadWizard({
                     <div>
                       <label
                         htmlFor={`${baseId}-timeline`}
-                        className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                        className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                       >
                         Ideal timeline
                       </label>
@@ -484,7 +483,7 @@ export function LeadWizard({
                   <div>
                     <label
                       htmlFor={`${baseId}-projectDetails`}
-                      className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                      className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                     >
                       What problem should this solve? *
                     </label>
@@ -557,7 +556,7 @@ export function LeadWizard({
                   >
                     Approximate budget
                   </h3>
-                  <div className="inline-flex rounded-[2px] border border-[#161614]/18 bg-[#f7f5f0] p-0.5 font-mono text-[11px]">
+                  <div className="inline-flex rounded-[2px] border border-[#161614]/18 bg-[#f7f5f0] p-0.5 text-[12.5px] font-medium">
                     {(["INR", "USD"] as const).map((code) => (
                       <button
                         key={code}
@@ -641,7 +640,7 @@ export function LeadWizard({
                   <div>
                     <label
                       htmlFor={`${baseId}-contactName`}
-                      className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                      className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                     >
                       Your name *
                     </label>
@@ -664,7 +663,7 @@ export function LeadWizard({
                   <div>
                     <label
                       htmlFor={`${baseId}-email`}
-                      className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                      className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                     >
                       Email address *
                     </label>
@@ -691,7 +690,7 @@ export function LeadWizard({
                   <div>
                     <label
                       htmlFor={`${baseId}-phone`}
-                      className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+                      className="mb-1.5 block text-[13px] font-medium text-[#484742]"
                     >
                       Phone / WhatsApp *
                     </label>
@@ -711,7 +710,7 @@ export function LeadWizard({
                     )}
                   </div>
                   <div>
-                    <span className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]">
+                    <span className="mb-1.5 block text-[13px] font-medium text-[#484742]">
                       Preferred reply
                     </span>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -721,7 +720,7 @@ export function LeadWizard({
                           type="button"
                           onClick={() => update("preferredChannel", ch)}
                           className={cn(
-                            "min-h-[46px] rounded-[2px] border font-mono text-[10.5px] capitalize transition-colors",
+                            "min-h-[46px] rounded-[2px] border text-[13px] font-medium capitalize transition-colors",
                             form.preferredChannel === ch
                               ? "border-[#182d26] bg-[#182d26] font-medium text-[#f7f5f0]"
                               : "border-[#161614]/16 bg-[#f7f5f0] text-[#4d4c47]"

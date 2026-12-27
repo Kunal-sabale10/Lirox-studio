@@ -18,11 +18,11 @@ export function ProcessTimelineSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="border-b border-[#161614]/12 bg-[#f7f5f0] py-20 lg:py-28"
+      className="border-b border-[#161614]/12 bg-[#edeae3]/55 py-20 lg:py-28"
     >
       <div className="wrap">
         <SectionHeader
-          section="04"
+          section="03"
           label="Process"
           meta="5 milestones with written deliverables"
           headingId="process-heading"
@@ -67,18 +67,18 @@ export function ProcessTimelineSection() {
                 />
 
                 <div>
-                  <span className="font-mono text-[11px] tabular-nums text-[#9c4a2d]">
+                  <span className="type-label tabular-nums text-[#9c4a2d]">
                     {step.num}
                   </span>
-                  <h3 className="mt-2.5 text-[16.5px] font-medium tracking-[-0.015em] text-[#161614]">
+                  <h3 className="mt-2.5 text-[17.5px] font-semibold tracking-[-0.012em] text-[#161614]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-[13.5px] leading-[1.6] text-[#4d4c47]">
+                  <p className="mt-2.5 text-[15px] leading-[1.6] text-[#484742]">
                     {step.detail}
                   </p>
                 </div>
 
-                <p className="mt-5 border-t border-[#161614]/10 pt-3 font-mono text-[10.5px] text-[#182d26]">
+                <p className="mt-5 border-t border-[#161614]/10 pt-3 text-[13px] font-medium text-[#182d26]">
                   → {step.output}
                 </p>
               </li>

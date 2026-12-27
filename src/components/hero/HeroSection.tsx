@@ -1,396 +1,430 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Calendar, CheckCircle2, Clock } from "lucide-react";
 import { STUDIO_CONFIG } from "@/lib/site-config";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
 
-type CoverMode = "crm" | "website" | "workflow";
+type PreviewTab = "leads" | "pipeline" | "activity";
+type LeadStage = "New" | "In Review" | "Quoted" | "Scheduled";
 
-const COVER_TABS: Array<{ id: CoverMode; label: string; meta: string }> = [
-  { id: "crm", label: "CRM desk", meta: "Sample queue" },
-  { id: "website", label: "Business site", meta: "Page rhythm" },
-  { id: "workflow", label: "Enquiry flow", meta: "Live in this site" },
+interface SampleLead {
+  id: string;
+  title: string;
+  contact: string;
+  need: string;
+  followUp: string;
+  stage: LeadStage;
+  summary: string;
+}
+
+const INITIAL_SAMPLE_LEADS: SampleLead[] = [
+  {
+    id: "S-01",
+    title: "Sample Lead A",
+    contact: "Operations Lead · Retail",
+    need: "Custom CRM & follow-up desk",
+    followUp: "Next follow-up: Tomorrow, 11:00",
+    stage: "Quoted",
+    summary:
+      "Needs one centralized place to record incoming enquiries, assign owners, and track scheduled callbacks.",
+  },
+  {
+    id: "S-02",
+    title: "Sample Lead B",
+    contact: "Founder · Advisory Firm",
+    need: "Business website redesign",
+    followUp: "Next follow-up: Friday",
+    stage: "In Review",
+    summary:
+      "Replacing an outdated site with clearer service pages, faster mobile loading, and a direct enquiry form.",
+  },
+  {
+    id: "S-03",
+    title: "Sample Lead C",
+    contact: "Manager · Services Team",
+    need: "Internal tracking portal",
+    followUp: "Next follow-up: Scheduled",
+    stage: "Scheduled",
+    summary:
+      "Looking to move recurring client updates and document handovers out of scattered email threads.",
+  },
+  {
+    id: "S-04",
+    title: "Sample Lead D",
+    contact: "Owner · Local Business",
+    need: "Enquiry & booking form",
+    followUp: "Next follow-up: Awaiting review",
+    stage: "New",
+    summary:
+      "Wants website visitors to submit structured requests instead of incomplete phone messages.",
+  },
 ];
 
-function HeroProductComposition() {
-  return (
-    <div
-      className="relative flex w-full flex-col gap-3 bg-[#ebe7df] p-4 sm:aspect-[16/9] sm:justify-between sm:gap-0 sm:overflow-hidden sm:p-6"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(22,22,20,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,22,20,0.035) 1px, transparent 1px)",
-        backgroundSize: "36px 36px",
-      }}
-    >
-      {/* Back browser frame: real editorial website layout */}
-      <div className="relative w-full border border-[#161614]/15 bg-white shadow-[0_14px_34px_-22px_rgba(22,22,20,0.28)] sm:w-[76%]">
-        <div className="flex items-center justify-between border-b border-[#161614]/10 bg-[#f7f5f0] px-3 py-1.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#161614]/20" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#161614]/20" />
-            <span className="ml-1.5 font-mono text-[9px] text-[#66645e]">
-              anagh-consultancy.concept
-            </span>
-          </div>
-          <span className="hidden font-mono text-[9px] text-[#66645e] sm:inline">
-            Website layout
-          </span>
-        </div>
+const STAGE_STYLES: Record<LeadStage, string> = {
+  New: "bg-[#edeae3] text-[#484742] border-[#161614]/15",
+  "In Review": "bg-[#f4e9e4] text-[#8c4527] border-[#8c4527]/20",
+  Quoted: "bg-[#e8eef3] text-[#27445d] border-[#27445d]/20",
+  Scheduled: "bg-[#e5eee9] text-[#1f533c] border-[#1f533c]/20",
+};
 
-        <div className="grid gap-3 p-3.5 sm:grid-cols-12 sm:p-4">
-          <div className="sm:col-span-7">
-            <p className="font-mono text-[8.5px] text-[#9c4a2d]">
-              Independent advisory
-            </p>
-            <p className="mt-1 font-serif text-[14px] leading-[1.2] text-[#161614] sm:text-[17px]">
-              Clarity before commitment in business advisory.
-            </p>
-            <div className="mt-2.5 flex items-center gap-2">
-              <span className="bg-[#182d26] px-2 py-1 text-[8.5px] font-medium text-[#f7f5f0]">
-                Book a call
-              </span>
-              <span className="text-[8.5px] text-[#4d4c47] underline underline-offset-2">
-                Practice areas
-              </span>
+const JOURNEY_STEPS = [
+  {
+    num: "01",
+    title: "Understand the requirement",
+    detail:
+      "We discuss your business, identify the problem, and establish what needs to be built.",
+  },
+  {
+    num: "02",
+    title: "Design and development",
+    detail:
+      "We define the scope, develop the solution, and review the work along the way.",
+  },
+  {
+    num: "03",
+    title: "Launch and handover",
+    detail:
+      "We test the finished product, deliver the agreed work, and explain how to use and manage it.",
+  },
+] as const;
+
+function HeroCrmShowcase() {
+  const [tab, setTab] = useState<PreviewTab>("leads");
+  const [leads, setLeads] = useState<SampleLead[]>(INITIAL_SAMPLE_LEADS);
+  const [selectedId, setSelectedId] = useState<string>(INITIAL_SAMPLE_LEADS[0].id);
+  const [activityLog, setActivityLog] = useState<
+    Array<{ id: string; text: string; time: string }>
+  >([
+    { id: "a1", text: "Sample Lead A moved to Quoted with scope summary.", time: "Sample log" },
+    { id: "a2", text: "Sample Lead B enquiry received via website form.", time: "Sample log" },
+    { id: "a3", text: "Follow-up reminder set for Sample Lead C.", time: "Sample log" },
+  ]);
+
+  const selected = leads.find((l) => l.id === selectedId) || leads[0];
+
+  const handleStageChange = (id: string, nextStage: LeadStage) => {
+    const target = leads.find((l) => l.id === id);
+    if (!target || target.stage === nextStage) return;
+    setLeads((prev) =>
+      prev.map((l) => (l.id === id ? { ...l, stage: nextStage } : l))
+    );
+    setActivityLog((prev) => [
+      {
+        id: `ev-${Date.now()}`,
+        text: `${target.title} status updated from ${target.stage} to ${nextStage}.`,
+        time: "Just now",
+      },
+      ...prev.slice(0, 4),
+    ]);
+  };
+
+  const countsByStage = leads.reduce(
+    (acc, l) => {
+      acc[l.stage] = (acc[l.stage] || 0) + 1;
+      return acc;
+    },
+    {} as Record<LeadStage, number>
+  );
+
+  return (
+    <figure className="atelier-grid-frame flex flex-col border border-[#161614]/15 bg-white">
+      {/* Clear sample banner */}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#182d26] px-4 py-2.5 text-[#f7f5f0]">
+        <span className="text-[12.5px] font-medium">
+          Interactive CRM Preview — Sample Data
+        </span>
+        <div
+          role="tablist"
+          aria-label="CRM preview views"
+          className="flex items-center gap-1"
+        >
+          {(
+            [
+              { id: "leads", label: "Leads" },
+              { id: "pipeline", label: "Pipeline" },
+              { id: "activity", label: "Activity" },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.id}
+              onClick={() => setTab(item.id)}
+              className={cn(
+                "rounded-[2px] px-2.5 py-1 text-[12px] font-medium transition-colors",
+                tab === item.id
+                  ? "bg-[#f7f5f0] text-[#161614]"
+                  : "text-[#cfd8d4] hover:bg-white/10 hover:text-white"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Main preview area */}
+      <div className="flex-1 p-4 sm:p-5">
+        {tab === "leads" && (
+          <div className="grid gap-5 md:grid-cols-12">
+            {/* Enquiry list */}
+            <div className="md:col-span-6">
+              <div className="mb-2.5 flex items-center justify-between border-b border-[#161614]/10 pb-2 text-[12px] text-[#615f59]">
+                <span>Customer enquiries</span>
+                <span>{leads.length} sample items</span>
+              </div>
+              <div className="divide-y divide-[#161614]/8">
+                {leads.map((lead) => {
+                  const isActive = lead.id === selected.id;
+                  return (
+                    <button
+                      key={lead.id}
+                      type="button"
+                      onClick={() => setSelectedId(lead.id)}
+                      className={cn(
+                        "flex w-full items-start justify-between gap-3 px-2.5 py-3 text-left transition-colors",
+                        isActive ? "bg-[#f7f5f0]" : "hover:bg-[#f7f5f0]/60"
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-semibold text-[#161614]">
+                          {lead.title}
+                        </p>
+                        <p className="truncate text-[13px] text-[#615f59]">
+                          {lead.need}
+                        </p>
+                      </div>
+                      <span
+                        className={cn(
+                          "shrink-0 border px-2 py-0.5 text-[11.5px] font-medium",
+                          STAGE_STYLES[lead.stage]
+                        )}
+                      >
+                        {lead.stage}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Selected customer details */}
+            <div className="flex flex-col justify-between border border-[#161614]/10 bg-[#f7f5f0] p-4 md:col-span-6">
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="type-label text-[#9c4a2d]">{selected.id}</p>
+                    <h3 className="mt-0.5 text-[17px] font-semibold text-[#161614]">
+                      {selected.title}
+                    </h3>
+                    <p className="text-[13px] text-[#615f59]">
+                      {selected.contact}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-[13.5px] leading-[1.55] text-[#484742]">
+                  {selected.summary}
+                </p>
+
+                <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-[#182d26]">
+                  <Calendar className="h-3.5 w-3.5 shrink-0" />
+                  <span>{selected.followUp}</span>
+                </p>
+              </div>
+
+              <div className="mt-4 border-t border-[#161614]/10 pt-3">
+                <label
+                  htmlFor="hero-crm-status"
+                  className="mb-1.5 block text-[12px] font-medium text-[#484742]"
+                >
+                  Update lead status
+                </label>
+                <select
+                  id="hero-crm-status"
+                  value={selected.stage}
+                  onChange={(e) =>
+                    handleStageChange(selected.id, e.target.value as LeadStage)
+                  }
+                  className="ed-field min-h-[40px] py-1.5 text-[14px]"
+                >
+                  {(["New", "In Review", "Quoted", "Scheduled"] as LeadStage[]).map(
+                    (st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    )
+                  )}
+                </select>
+              </div>
             </div>
           </div>
+        )}
 
-          <div className="hidden border-l border-[#161614]/10 pl-3 text-[9.5px] text-[#4d4c47] sm:col-span-5 sm:block">
-            <p className="font-mono text-[8.5px] text-[#66645e]">Index</p>
-            <ul className="mt-1.5 divide-y divide-[#161614]/8">
-              <li className="py-1">01 · Strategy</li>
-              <li className="py-1">02 · Compliance</li>
-              <li className="py-1">03 · Planning</li>
+        {tab === "pipeline" && (
+          <div>
+            <p className="mb-4 text-[13.5px] text-[#615f59]">
+              Enquiries organized by stage so follow-ups stay visible. Change any
+              status inside the Leads tab to see counts update here.
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {(["New", "In Review", "Quoted", "Scheduled"] as LeadStage[]).map(
+                (stage) => (
+                  <div
+                    key={stage}
+                    className="border border-[#161614]/12 bg-[#f7f5f0] p-3.5"
+                  >
+                    <p className="text-[12.5px] font-medium text-[#484742]">
+                      {stage}
+                    </p>
+                    <p className="mt-1 text-[26px] font-semibold tabular-nums text-[#161614]">
+                      {countsByStage[stage] || 0}
+                    </p>
+                    <ul className="mt-3 space-y-1.5 border-t border-[#161614]/10 pt-2.5 text-[12px] text-[#484742]">
+                      {leads
+                        .filter((l) => l.stage === stage)
+                        .map((l) => (
+                          <li key={l.id} className="truncate font-medium text-[#161614]">
+                            {l.title}
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+        )}
+
+        {tab === "activity" && (
+          <div>
+            <p className="mb-3 text-[13.5px] text-[#615f59]">
+              Recent updates across the sample records. Status changes made in
+              this preview appear here immediately.
+            </p>
+            <ul className="divide-y divide-[#161614]/10">
+              {activityLog.map((ev) => (
+                <li
+                  key={ev.id}
+                  className="flex items-start justify-between gap-3 py-3 text-[13.5px]"
+                >
+                  <span className="flex items-start gap-2 text-[#161614]">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#182d26]" />
+                    <span>{ev.text}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1 text-[12px] text-[#615f59]">
+                    <Clock className="h-3 w-3" />
+                    {ev.time}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Foreground overlapping window: real CRM & enquiry desk */}
-      <div className="relative w-full border border-[#161614]/18 bg-white shadow-[0_22px_48px_-24px_rgba(22,22,20,0.42)] sm:-mt-16 sm:ml-auto sm:w-[70%]">
-        <div className="flex items-center justify-between bg-[#182d26] px-3 py-1.5 text-[#f7f5f0]">
-          <span className="font-mono text-[9.5px]">crm-desk / pipeline</span>
-          <span className="font-mono text-[8.5px] text-[#cfd8d4]">
-            Sample records
-          </span>
-        </div>
-
-        <div className="divide-y divide-[#161614]/8 px-3 py-1 text-[10.5px] sm:text-[11px]">
-          <div className="flex items-center justify-between gap-2 py-2">
-            <div className="min-w-0 truncate">
-              <span className="font-mono text-[9px] text-[#9c4a2d]">EX-101</span>{" "}
-              <span className="font-medium text-[#161614]">
-                Dental booking website
-              </span>
-            </div>
-            <span className="shrink-0 bg-[#e8eef3] px-1.5 py-0.5 font-mono text-[9px] text-[#27445d]">
-              Quoted
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2 py-2">
-            <div className="min-w-0 truncate">
-              <span className="font-mono text-[9px] text-[#9c4a2d]">EX-102</span>{" "}
-              <span className="font-medium text-[#161614]">
-                Freight CRM & call queue
-              </span>
-            </div>
-            <span className="shrink-0 bg-[#f4e9e4] px-1.5 py-0.5 font-mono text-[9px] text-[#8c4527]">
-              In review
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-2 py-2">
-            <div className="min-w-0 truncate">
-              <span className="font-mono text-[9px] text-[#9c4a2d]">EX-104</span>{" "}
-              <span className="font-medium text-[#161614]">
-                Cafe online ordering flow
-              </span>
-            </div>
-            <span className="shrink-0 bg-[#e5eee9] px-1.5 py-0.5 font-mono text-[9px] text-[#1f533c]">
-              Won
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-[#161614]/10 bg-[#f7f5f0] px-4 py-2.5 text-[12px] text-[#615f59]">
+        <span>Demonstrates lead tracking, status updates, and follow-up visibility.</span>
+        <span>Fictional sample data</span>
+      </figcaption>
+    </figure>
   );
 }
 
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
-  const [coverMode, setCoverMode] = useState<CoverMode>("crm");
 
   return (
     <section
       aria-labelledby="hero-heading"
       className="border-b border-[#161614]/12 bg-[#f7f5f0]"
     >
-      {/* Editorial colophon line */}
-      <div className="border-b border-[#161614]/10">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-2.5 font-mono text-[10.5px] text-[#66645e]">
-          <div className="flex items-center gap-3">
-            <span className="text-[#9c4a2d]">{STUDIO_CONFIG.name}</span>
-            <span aria-hidden="true" className="text-[#161614]/20">
-              /
-            </span>
-            <span>{STUDIO_CONFIG.atelierTag}</span>
+      <div className="wrap py-12 md:py-16 lg:py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left editorial column */}
+          <div className="lg:col-span-5">
+            <p className="flex items-center gap-2 text-[13px] font-medium text-[#615f59]">
+              <span className="type-label shrink-0 whitespace-nowrap text-[#9c4a2d]">§ 00</span>
+              <span aria-hidden="true" className="text-[#161614]/25">
+                /
+              </span>
+              <span>{STUDIO_CONFIG.name} · {STUDIO_CONFIG.atelierTag}</span>
+            </p>
+
+            <h1 id="hero-heading" className="type-hero mt-5 max-w-[16ch]">
+              Websites and CRM software built around real work.
+            </h1>
+
+            <p className="type-body mt-5 max-w-[46ch]">
+              {STUDIO_CONFIG.positioning} Founded by{" "}
+              {STUDIO_CONFIG.founderName}, working directly with Indian and
+              international businesses on practical websites, custom CRMs, and
+              web applications.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href="#inquire"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("#inquire", -64);
+                }}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[2px] bg-[#182d26] px-6 text-[15px] font-medium text-[#f7f5f0] transition-colors hover:bg-[#0f1f1a]"
+              >
+                Discuss Your Project
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo("#work", -64);
+                }}
+                className="text-rule-link inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#161614]"
+              >
+                View Selected Work
+                <ArrowDownRight className="h-4 w-4 text-[#9c4a2d]" />
+              </a>
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline">
-              Websites · CRM · Custom Software
-            </span>
-            <span className="text-[#161614]">{STUDIO_CONFIG.location}</span>
+
+          {/* Right featured Interactive CRM Showcase */}
+          <div className="lg:col-span-7">
+            <HeroCrmShowcase />
           </div>
         </div>
-      </div>
 
-      {/* Main cover composition */}
-      <div className="wrap py-10 md:py-14 lg:py-16">
-        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left editorial column */}
-          <div className="flex flex-col justify-between lg:col-span-5 lg:py-2">
-            <div>
-              <p className="font-mono text-[11px] text-[#66645e]">
-                <span className="text-[#9c4a2d]">§ 00</span>{" "}
-                <span className="mx-1.5 text-[#161614]/25">/</span>{" "}
-                {STUDIO_CONFIG.label}
-              </p>
-
-              <h1
-                id="hero-heading"
-                className="mt-6 max-w-[15ch] text-[clamp(2.2rem,3.4vw,3.15rem)] font-medium leading-[1.09] tracking-[-0.025em] text-[#161614]"
-              >
-                Digital products, built around real work.
-              </h1>
-
-              <p className="mt-5 max-w-[42ch] text-[15.5px] leading-[1.6] text-[#4d4c47]">
-                {STUDIO_CONFIG.positioning} Websites, CRM systems, custom
-                software, web applications, business automation, and SaaS.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <a
-                  href="#inquire"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#inquire", -64);
-                  }}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-[#182d26] px-5 text-[14px] font-medium text-[#f7f5f0] transition-colors hover:bg-[#0f1f1a]"
-                >
-                  Start a project
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-
-                <a
-                  href="#work"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#work", -64);
-                  }}
-                  className="text-rule-link inline-flex min-h-[44px] items-center gap-1.5 text-[14px] text-[#161614]"
-                >
-                  Explore selected work
-                  <ArrowDownRight className="h-3.5 w-3.5 text-[#9c4a2d]" />
-                </a>
-              </div>
-            </div>
-
-            {/* Cover index directory */}
-            <div className="mt-12 border-t border-[#161614]/12 pt-5 lg:mt-16">
-              <p className="font-mono text-[10px] text-[#66645e]">
-                Inside this edition
-              </p>
-              <dl className="mt-3 grid grid-cols-3 gap-4 border-b border-[#161614]/10 pb-4 text-[13px]">
-                <a
-                  href="#services"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#services", -64);
-                  }}
-                  className="group"
-                >
-                  <dt className="font-mono text-[10px] text-[#9c4a2d]">§ 01</dt>
-                  <dd className="mt-0.5 text-[#161614] group-hover:underline">
-                    Services
-                  </dd>
-                </a>
-                <a
-                  href="#work"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#work", -64);
-                  }}
-                  className="group"
-                >
-                  <dt className="font-mono text-[10px] text-[#9c4a2d]">§ 02</dt>
-                  <dd className="mt-0.5 text-[#161614] group-hover:underline">
-                    5 Projects
-                  </dd>
-                </a>
-                <a
-                  href="#crm-demo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#crm-demo", -64);
-                  }}
-                  className="group"
-                >
-                  <dt className="font-mono text-[10px] text-[#9c4a2d]">§ 03</dt>
-                  <dd className="mt-0.5 text-[#161614] group-hover:underline">
-                    CRM demo
-                  </dd>
-                </a>
-              </dl>
-              <p className="mt-3 font-mono text-[10.5px] text-[#66645e]">
-                {STUDIO_CONFIG.name} · Founded by {STUDIO_CONFIG.founderName} ·
-                INR or USD · Replies {STUDIO_CONFIG.responseTime}
-              </p>
-            </div>
+        {/* Client-focused 3-step strip replacing "Inside this edition" */}
+        <div className="mt-14 border-t border-[#161614]/14 pt-10 lg:mt-18">
+          <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-[22px] font-semibold tracking-[-0.015em] text-[#161614] sm:text-[25px]">
+              From the first conversation to a working product.
+            </h2>
+            <p className="text-[14px] text-[#615f59]">
+              Direct founder-led delivery · INR & USD quotes
+            </p>
           </div>
 
-          {/* Right Cover Plate — authentic layered product UI + docked interactive preview strip */}
-          <figure className="atelier-grid-frame border border-[#161614]/14 bg-white lg:col-span-7">
-            <HeroProductComposition />
-
-            {/* Docked interactive software preview bar */}
-            <div className="border-t border-[#161614]/12 bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#161614]/10 bg-[#f7f5f0] px-4 py-2">
-                <div
-                  role="tablist"
-                  aria-label="Cover software preview"
-                  className="flex items-center gap-1"
-                >
-                  {COVER_TABS.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={coverMode === t.id}
-                      onClick={() => setCoverMode(t.id)}
-                      className={cn(
-                        "rounded-[2px] px-2.5 py-1 font-mono text-[10.5px] transition-colors",
-                        coverMode === t.id
-                          ? "bg-[#182d26] text-[#f7f5f0]"
-                          : "text-[#4d4c47] hover:bg-[#161614]/6 hover:text-[#161614]"
-                      )}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-                <span className="font-mono text-[10px] text-[#66645e]">
-                  Cover Plate 00 ·{" "}
-                  {COVER_TABS.find((t) => t.id === coverMode)?.meta}
-                </span>
-              </div>
-
-              <div className="min-h-[124px] p-4 sm:p-5">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={coverMode}
-                    initial={{ opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -2 }}
-                    transition={{ duration: 0.14 }}
-                  >
-                    {coverMode === "crm" && (
-                      <div className="divide-y divide-[#161614]/8 text-[13px]">
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
-                          <div>
-                            <p className="font-medium text-[#161614]">
-                              Example: Consultancy redesign brief
-                            </p>
-                            <p className="text-[12px] text-[#66645e]">
-                              Next step: Scope review · INR quote prepared
-                            </p>
-                          </div>
-                          <span className="border border-[#27445d]/20 bg-[#e8eef3] px-2 py-0.5 font-mono text-[10px] text-[#27445d]">
-                            Quoted
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5">
-                          <div>
-                            <p className="font-medium text-[#161614]">
-                              Example: Sales & callback desk
-                            </p>
-                            <p className="text-[12px] text-[#66645e]">
-                              Next step: Discovery call · Sample queue ready
-                            </p>
-                          </div>
-                          <span className="border border-[#8c4527]/20 bg-[#f4e9e4] px-2 py-0.5 font-mono text-[10px] text-[#8c4527]">
-                            In review
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {coverMode === "website" && (
-                      <div className="grid gap-4 sm:grid-cols-12 sm:items-center">
-                        <div className="sm:col-span-8">
-                          <p className="font-mono text-[10px] text-[#66645e]">
-                            example-business.com · desktop & mobile
-                          </p>
-                          <p className="mt-1 font-serif text-[19px] leading-[1.25] text-[#161614]">
-                            Clear navigation, readable pages, and direct enquiry
-                            forms tuned for real customer questions.
-                          </p>
-                        </div>
-                        <div className="flex flex-col gap-1.5 text-[11px] sm:col-span-4">
-                          <span className="bg-[#182d26] px-3 py-1.5 text-center font-medium text-[#f7f5f0]">
-                            Book consultation
-                          </span>
-                          <span className="border border-[#161614]/15 bg-[#f7f5f0] px-3 py-1 text-center text-[#4d4c47]">
-                            View services
-                          </span>
-                        </div>
-                      </div>
-                    )}
-
-                    {coverMode === "workflow" && (
-                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                        <ol className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10.5px] text-[#161614]">
-                          <li className="border border-[#161614]/15 bg-[#f7f5f0] px-2.5 py-1">
-                            01 Form
-                          </li>
-                          <li aria-hidden="true" className="text-[#9c4a2d]">
-                            →
-                          </li>
-                          <li className="border border-[#161614]/15 bg-[#f7f5f0] px-2.5 py-1">
-                            02 Supabase
-                          </li>
-                          <li aria-hidden="true" className="text-[#9c4a2d]">
-                            →
-                          </li>
-                          <li className="border border-[#161614]/15 bg-[#f7f5f0] px-2.5 py-1">
-                            03 Alert
-                          </li>
-                          <li aria-hidden="true" className="text-[#9c4a2d]">
-                            →
-                          </li>
-                          <li className="border border-[#1f533c]/25 bg-[#e5eee9] px-2.5 py-1 text-[#1f533c]">
-                            04 /track
-                          </li>
-                        </ol>
-                        <Link
-                          href="/track"
-                          className="text-rule-link shrink-0 font-mono text-[11px] text-[#182d26]"
-                        >
-                          Open /track →
-                        </Link>
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            <figcaption className="sr-only">
-              Composite product interface preview showing an editorial business website alongside a CRM lead pipeline built in this repository.
-            </figcaption>
-          </figure>
+          <ol className="grid gap-8 md:grid-cols-3 md:gap-10">
+            {JOURNEY_STEPS.map((item) => (
+              <li
+                key={item.num}
+                className="border-t border-[#161614]/18 pt-4"
+              >
+                <span className="type-label text-[#9c4a2d]">{item.num}</span>
+                <h3 className="mt-2 text-[17px] font-semibold text-[#161614]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-[#484742]">
+                  {item.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

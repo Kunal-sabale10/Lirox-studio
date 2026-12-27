@@ -23,7 +23,7 @@ export const STUDIO_CONFIG = {
     process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/Kunal-sabale10",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
   location: "India · Working across time zones",
-  responseTime: "within one working day",
+  responseTime: "after reviewing your project notes",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://liroxstudio.dev",
 } as const;
 
@@ -198,13 +198,12 @@ export const SERVICE_INDEX: ServiceIndexItem[] = [
     id: "crm",
     index: "02",
     discipline: "Operations systems",
-    title: "CRM and call center software",
+    title: "Custom CRM systems",
     shortDesc:
-      "Custom lead pipelines, follow-up queues, callback desks, and team dashboards organized around how your staff actually manage enquiries and phone calls.",
+      "Lead tracking, customer pipelines, follow-up reminders, activity history, and team dashboards built around how your business actually manages relationships.",
     service: "CRM development",
     pathways: [
       { label: "CRM development", service: "CRM development" },
-      { label: "Call center software", service: "Call center software" },
     ],
   },
   {
@@ -237,91 +236,68 @@ export interface WorkProject {
   problem: string;
   approach: string;
   stack: string[];
+  demonstrates: string;
   note: string;
   liveRoute?: string;
 }
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
-    slug: "enquiry-pipeline-system",
-    index: "01",
-    title: "Enquiry pipeline and tracking desk",
-    category: "CRM & web software",
-    status: "Live",
-    statusDetail: "Running inside this site",
-    year: "2026",
-    service: "CRM development",
-    summary:
-      "The complete intake wizard, Supabase PostgreSQL database layer, client status portal (/track), and protected admin console (/admin) powering this studio site.",
-    functionality: [
-      "Multi-step enquiry form with Zod validation",
-      "Rate limiting, timing check, and honeypot trap",
-      "Client self-serve status lookup with reference ID",
-      "Authenticated admin desk with CSV export & notes",
-    ],
-    problem:
-      "Service website enquiries usually disappear into an inbox where messages get buried and prospects have no visibility into whether anyone read their brief.",
-    approach:
-      "Wired validated server routes over PostgreSQL Row Level Security with unique reference IDs, audit events, HMAC-signed HttpOnly admin cookies, and optional email notifications.",
-    stack: [
-      "Next.js App Router & TypeScript",
-      "Supabase PostgreSQL (RLS)",
-      "Zod & sliding-window rate limiter",
-      "HMAC-signed HttpOnly session",
-    ],
-    note: "Live working code inside this repository. Submit a brief below or inspect /track directly.",
-    liveRoute: "/track",
-  },
-  {
     slug: "anagh-consultancy",
-    index: "02",
+    index: "01",
     title: "Anagh Consultancy",
-    category: "Advisory website",
+    category: "Business advisory website",
     status: "Concept",
     statusDetail: "Structural website concept",
     year: "2026",
     service: "Website development",
     summary:
-      "An editorial advisory website organized around plain practice descriptions, calm typographic hierarchy, and a direct route to schedule a consultation.",
+      "An advisory website concept with a clear service presentation, practice areas and direct enquiry route.",
     functionality: [
-      "Practice-area index with clear reading rhythm",
-      "Desktop and mobile-first responsive layouts",
-      "Direct enquiry pathway without pop-up clutter",
+      "Information hierarchy",
+      "Clear service navigation",
+      "Professional business presentation",
+      "Direct enquiry journey",
     ],
     problem:
       "Consultancy websites frequently obscure what the firm actually handles beneath bloated menus and vague corporate slogans.",
     approach:
       "Drafted an asymmetric editorial layout combining measured serif headlines, indexed practice chapters, and a straightforward booking action.",
     stack: ["Next.js & TypeScript", "Tailwind CSS grid", "Accessible forms"],
-    note: "Concept layout demonstrating consultancy site structure. No fabricated client outcomes or testimonials are attached.",
+    demonstrates:
+      "How a service business can communicate expertise calmly and guide visitors straight to an enquiry without template clutter.",
+    note: "Concept layout demonstrating consultancy site structure. Not presented as a delivered client website.",
+    liveRoute: "/work-preview/anagh-consultancy",
   },
   {
     slug: "business-crm-call-desk",
-    index: "03",
+    index: "02",
     title: "Sales CRM & call queue desk",
-    category: "Operations software",
+    category: "Business operations software",
     status: "Prototype",
     statusDetail: "Interactive sample workspace",
     year: "2026",
-    service: "Call center software",
+    service: "CRM development",
     summary:
-      "A focused operations desk bringing lead stages, follow-up notes, a live call timer, and a callback queue together in one calm interface.",
+      "A CRM concept designed to help sales teams manage incoming enquiries, track opportunities, and keep follow-up activity organized.",
     functionality: [
-      "Filterable leads, follow-ups, and call queue tabs",
-      "Inline stage updates with live summary counts",
-      "Editable follow-up notes stored per record",
-      "Working call timer toggle for callback tracking",
+      "Lead queue with live stage tracking",
+      "Customer details and editable follow-up notes",
+      "Callback queue with built-in call timer",
+      "Stage summary and agent activity view",
     ],
     problem:
       "Teams handling daily phone enquiries lose follow-ups when call logs, customer notes, and callback dates are split across sheets and chat apps.",
     approach:
       "Structured daily queues, record inspection, and note saving on a single split screen built for keyboard clarity and rapid scanning.",
-    stack: ["React & TypeScript", "State-driven split workbench", "Supabase-ready schema"],
-    note: "Interactive prototype populated strictly with clearly labeled sample records. Try it directly in § 03 below.",
+    stack: ["React & TypeScript", "Interactive state workflow", "Database-ready structure"],
+    demonstrates:
+      "How custom CRM software replaces scattered spreadsheets with one calm workspace tailored to real follow-up steps.",
+    note: "Interactive prototype populated strictly with clearly labeled sample records.",
   },
   {
     slug: "genchat",
-    index: "04",
+    index: "03",
     title: "GenChat",
     category: "Custom web application",
     status: "Prototype",
@@ -329,41 +305,21 @@ export const WORK_PROJECTS: WorkProject[] = [
     year: "2026",
     service: "Custom applications",
     summary:
-      "A restrained conversational web interface designed for structured prompt threads and readable replies, free from noisy overlapping toolbars.",
+      "An interface concept for more focused, organized AI-assisted conversations.",
     functionality: [
-      "Keyboard-friendly message composer",
-      "Clear visual separation between prompts and replies",
-      "Streaming-ready thread state structure",
+      "Switchable conversation history and new threads",
+      "Structured, readable prompt and reply layout",
+      "Working composer with copy-reply and clear controls",
+      "API-ready state for server-side model endpoints",
     ],
     problem:
       "Many chat tools pack settings, panels, and visual distractions around the conversation itself, breaking reading focus.",
     approach:
       "Prioritized message measure, crisp spacing, and a minimal composer ready to wire directly to any server LLM or support API.",
-    stack: ["React & TypeScript", "Accessible form composer", "Streaming-ready API layer"],
+    stack: ["React & TypeScript", "Accessible form composer", "API-ready message state"],
+    demonstrates:
+      "How custom web applications can turn dense workflows into quiet, focused daily tools.",
     note: "Interactive prototype running local mock replies so it functions without external API credentials.",
-  },
-  {
-    slug: "student-os",
-    index: "05",
-    title: "Student OS",
-    category: "Workspace application",
-    status: "Prototype",
-    statusDetail: "Academic workflow concept",
-    year: "2026",
-    service: "SaaS products",
-    summary:
-      "A quiet personal workspace for students combining course schedules, assignment deadlines, lecture notes, and weekly focus blocks without gamified clutter.",
-    functionality: [
-      "Weekly timetable paired with upcoming deadlines",
-      "Course-tagged task checkoffs & priority cues",
-      "Distraction-free note capture panel",
-    ],
-    problem:
-      "Students typically juggle timetables, submission portals, PDF folders, and note apps across four or five disconnected tools.",
-    approach:
-      "Grouped daily classes, pending coursework, and quick capture onto one printable-calm workspace built around real semester rhythm.",
-    stack: ["Next.js & TypeScript", "Structured relational layout", "Keyboard-first interactions"],
-    note: "Interactive prototype populated with sample course items to demonstrate workflow layout and hierarchy.",
   },
 ];
 
@@ -402,43 +358,43 @@ export const PROCESS_STEPS = [
 
 export const TECHNOLOGY_GROUPS = [
   {
-    index: "T1",
-    area: "Interface & web",
+    index: "01",
+    area: "Websites & interfaces",
     entries: [
-      { name: "Next.js & React", note: "Fast server-rendered pages and clean app routing." },
-      { name: "TypeScript", note: "Fewer runtime bugs across growing codebases." },
-      { name: "Tailwind CSS", note: "Consistent spacing, responsive grids, zero bloat." },
-      { name: "Framer Motion & GSAP", note: "Restrained transitions and scroll-linked clarity." },
+      { name: "Next.js & React", note: "Fast page loads and smooth navigation on phones and desktops." },
+      { name: "TypeScript", note: "Reliable code that stays easier to extend as your needs grow." },
+      { name: "Tailwind CSS", note: "Consistent layouts, readable spacing, and responsive styling." },
+      { name: "Motion & interactions", note: "Subtle transitions that clarify state without slowing pages down." },
     ],
   },
   {
-    index: "T2",
-    area: "Backend & data",
+    index: "02",
+    area: "Data & security",
     entries: [
-      { name: "Supabase / PostgreSQL", note: "Structured tables, Row Level Security, clean exports." },
-      { name: "Next.js Route Handlers", note: "Typed API endpoints with strict input schemas." },
-      { name: "Zod validation", note: "Consistent client and server field checks." },
-      { name: "HMAC HttpOnly sessions", note: "Simple, tamper-resistant admin authentication." },
+      { name: "PostgreSQL & Supabase", note: "Structured customer records, permissions, and clean backups." },
+      { name: "Server-side validation", note: "Every enquiry and form field is verified before being saved." },
+      { name: "Secure admin sign-in", note: "Private management views kept strictly separate from public pages." },
+      { name: "Spam protection", note: "Layered checks that keep fake submissions out of your inbox." },
     ],
   },
   {
-    index: "T3",
-    area: "Workflows & alerts",
+    index: "03",
+    area: "Communication & workflows",
     entries: [
-      { name: "Resend email hooks", note: "Immediate lead notifications with zero inbox lag." },
-      { name: "WhatsApp deep links", note: "Frictionless handoff for Indian & mobile-first clients." },
-      { name: "CSV export hygiene", note: "Formula-safe spreadsheets ready for sales teams." },
-      { name: "Webhooks & REST APIs", note: "Connecting forms, CRMs, billing, and internal tools." },
+      { name: "Email notifications", note: "Optional automated alerts when a new customer enquiry arrives." },
+      { name: "WhatsApp integration", note: "Direct chat handoff for Indian and mobile-first customers." },
+      { name: "Spreadsheet exports", note: "Clean CSV downloads formatted safely for sales follow-up." },
+      { name: "Third-party integrations", note: "Connecting forms, CRMs, payments, and existing business tools." },
     ],
   },
   {
-    index: "T4",
-    area: "Delivery & care",
+    index: "04",
+    area: "Launch & handover",
     entries: [
-      { name: "Vercel deployment", note: "Automatic preview links on every build milestone." },
-      { name: "SEO & sitemaps", note: "Metadata, Open Graph, robots, and structured routes." },
-      { name: "Accessibility basics", note: "Keyboard navigation, contrast checks, reduced motion." },
-      { name: "Git source handover", note: "You own the repository and environment setup." },
+      { name: "Preview deployments", note: "Working staging links so you can review progress before launch." },
+      { name: "Search & metadata setup", note: "Clean page titles, descriptions, sitemaps, and social previews." },
+      { name: "Accessibility checks", note: "Keyboard support, readable contrast, and reduced-motion respect." },
+      { name: "Full source handover", note: "Complete ownership of your repository and deployment setup." },
     ],
   },
 ] as const;

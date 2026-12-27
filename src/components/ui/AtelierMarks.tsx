@@ -20,16 +20,16 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn("border-b border-[#161614]/12 pb-8", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-5">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.02em]">
-          <span className="text-[#9c4a2d]">§ {section}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+        <div className="flex items-center gap-2">
+          <span className="type-label shrink-0 whitespace-nowrap text-[#9c4a2d]">§ {section}</span>
           <span aria-hidden="true" className="text-[#161614]/25">
             /
           </span>
-          <span className="text-[#66645e]">{label}</span>
+          <span className="text-[13px] font-medium text-[#615f59]">{label}</span>
         </div>
         {meta && (
-          <span className="font-mono text-[10.5px] text-[#66645e]">{meta}</span>
+          <span className="text-[12.5px] text-[#615f59]">{meta}</span>
         )}
       </div>
 
@@ -37,13 +37,13 @@ export function SectionHeader({
         <div className="lg:col-span-7">
           <h2
             id={headingId}
-            className="max-w-[24ch] text-[clamp(1.7rem,2.6vw,2.35rem)] font-medium leading-[1.16] tracking-[-0.025em] text-[#161614]"
+            className="type-section max-w-[26ch]"
           >
             {title}
           </h2>
         </div>
         {aside && (
-          <div className="max-w-[44ch] text-[14.5px] leading-[1.6] text-[#4d4c47] lg:col-span-5 lg:justify-self-end">
+          <div className="type-body max-w-[54ch] text-[16px] lg:col-span-5 lg:justify-self-end">
             {aside}
           </div>
         )}
@@ -64,12 +64,12 @@ export function StatusTag({
       ? "bg-[#e5eee9] text-[#1f533c] border-[#1f533c]/20"
       : status === "Prototype"
         ? "bg-[#e8eef3] text-[#27445d] border-[#27445d]/20"
-        : "bg-[#edeae3] text-[#4d4c47] border-[#161614]/15";
+        : "bg-[#edeae3] text-[#484742] border-[#161614]/15";
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10.5px]",
+        "type-label inline-flex items-center gap-1.5 border px-2 py-0.5",
         tone,
         className
       )}
@@ -82,7 +82,7 @@ export function StatusTag({
             ? "bg-[#1f533c]"
             : status === "Prototype"
               ? "bg-[#27445d]"
-              : "bg-[#66645e]"
+              : "bg-[#615f59]"
         )}
       />
       {status}

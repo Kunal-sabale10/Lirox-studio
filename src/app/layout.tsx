@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { STUDIO_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const familjen = Familjen_Grotesk({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-familjen",
+  variable: "--font-source-sans",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-newsreader",
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -71,7 +71,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${familjen.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${sourceSans.variable} ${sourceSerif.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-[#f7f5f0] text-[#161614] antialiased">
         <script

@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "/#services", hash: "#services", label: "Services" },
   { href: "/#work", hash: "#work", label: "Work" },
-  { href: "/#crm-demo", hash: "#crm-demo", label: "CRM demo" },
   { href: "/#process", hash: "#process", label: "Process" },
   { href: "/#stack", hash: "#stack", label: "Stack" },
   { href: "/#about", hash: "#about", label: "About" },
@@ -82,7 +81,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleHashLink(e, item.hash)}
-                className="whitespace-nowrap text-[13.5px] text-[#4d4c47] transition-colors hover:text-[#161614]"
+                className="whitespace-nowrap text-[14.5px] font-normal text-[#484742] transition-colors hover:text-[#161614]"
               >
                 {item.label}
               </Link>
@@ -94,7 +93,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label="Quotation currency"
-            className="hidden items-center gap-1 font-mono text-[11px] sm:flex"
+            className="hidden items-center gap-1 text-[13px] sm:flex"
           >
             {(["INR", "USD"] as const).map((code, idx) => (
               <React.Fragment key={code}>
@@ -123,9 +122,9 @@ export function Navbar() {
           <Link
             href="/#inquire"
             onClick={(e) => handleHashLink(e, "#inquire")}
-            className="hidden whitespace-nowrap rounded-[2px] bg-[#182d26] px-4 py-2 text-[13px] font-medium text-[#f7f5f0] transition-colors hover:bg-[#0f1f1a] sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-[2px] bg-[#182d26] px-4 py-2 text-[14px] font-medium text-[#f7f5f0] transition-colors hover:bg-[#0f1f1a] sm:inline-flex"
           >
-            Start a project
+            Discuss Your Project
           </Link>
 
           <button

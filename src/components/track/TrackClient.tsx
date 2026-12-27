@@ -112,7 +112,7 @@ export function TrackClient({ initialRef = "" }: { initialRef?: string }) {
           <div>
             <label
               htmlFor="track-ref"
-              className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+              className="mb-1.5 block text-[13px] font-medium text-[#484742]"
             >
               Reference ID
             </label>
@@ -132,7 +132,7 @@ export function TrackClient({ initialRef = "" }: { initialRef?: string }) {
           <div>
             <label
               htmlFor="track-email"
-              className="mb-1.5 block font-mono text-[10.5px] text-[#4d4c47]"
+              className="mb-1.5 block text-[13px] font-medium text-[#484742]"
             >
               Email address
             </label>

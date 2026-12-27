@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -77,7 +78,7 @@ export default async function WorkDetailPage({
                   href={project.liveRoute}
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-[#161614]/22 bg-white px-4 text-[13.5px] text-[#161614] hover:border-[#182d26]"
                 >
-                  Open {project.liveRoute}
+                  Open concept preview
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               )}
@@ -90,6 +91,20 @@ export default async function WorkDetailPage({
               </Link>
             </div>
           </div>
+
+          {project.slug === "anagh-consultancy" && (
+            <div className="mt-10 overflow-hidden border border-[#161614]/14 bg-[#faf8f4]">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/work/anagh-consultancy.png"
+                  alt="Anagh Consultancy business advisory website concept preview"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1320px) 92vw, 1232px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="grid gap-12 py-12 lg:grid-cols-12">
             <div className="space-y-10 lg:col-span-7">
@@ -117,6 +132,14 @@ export default async function WorkDetailPage({
                     </li>
                   ))}
                 </ul>
+              </div>
+              <div>
+                <h2 className="font-mono text-[11px] text-[#9c4a2d]">
+                  What this demonstrates
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.68] text-[#484742]">
+                  {project.demonstrates}
+                </p>
               </div>
               <div className="border-l-2 border-[#182d26] bg-[#edeae3] p-5 text-[13.5px] leading-relaxed text-[#4d4c47]">
                 <span className="font-medium text-[#161614]">Status note: </span>

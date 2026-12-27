@@ -3,28 +3,25 @@
 :root {
   color-scheme: light;
 
-  /* Contemporary Digital Atelier — Mineral Paper, Forest Ink & Clay */
+  /* Lirox Studio — Mineral Paper, Deep Forest Green & Warm Clay */
   --bg: #f7f5f0;
   --bg-subtle: #edeae3;
   --bg-white: #ffffff;
 
   --ink: #161614;
-  --ink-secondary: #4d4c47;
-  --ink-muted: #66645e; /* >= 5.4:1 contrast on #f7f5f0 */
+  --ink-secondary: #484742;
+  --ink-muted: #615f59; /* >= 5.9:1 contrast on #f7f5f0 */
 
   --rule: rgba(22, 22, 20, 0.12);
-  --rule-strong: rgba(22, 22, 20, 0.25);
+  --rule-strong: rgba(22, 22, 20, 0.24);
 
-  /* Primary brand ink: Deep Forest Green */
   --accent: #182d26;
   --accent-hover: #0f1f1a;
   --accent-tint: #e5ece9;
 
-  /* Restrained contrasting accent: Warm Clay (indices, markers, small states) */
   --clay: #9c4a2d;
   --clay-tint: #f4e9e4;
 
-  /* Software status tones (strictly inside UI demonstrations & /track) */
   --status-ok: #1f533c;
   --status-ok-bg: #e5eee9;
   --status-warn: #8c4527;
@@ -32,7 +29,7 @@
   --status-info: #27445d;
   --status-info-bg: #e8eef3;
 
-  --content-max: 1360px;
+  --content-max: 1320px;
   --nav-height: 64px;
 
   scrollbar-color: #b8b3a8 var(--bg);
@@ -53,8 +50,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-source-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 
   --color-paper: #f7f5f0;
@@ -76,9 +73,9 @@
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 15.5px;
-    line-height: 1.56;
-    letter-spacing: -0.005em;
+    font-size: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem); /* 16px - 17px */
+    line-height: 1.62;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -88,6 +85,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-weight: 600;
   }
 
   p {
@@ -119,7 +117,40 @@
   padding-inline: clamp(1.25rem, 3.5vw, 2.75rem);
 }
 
-/* Subtle paper grain hairline background for editorial depth (static, zero animation) */
+/* Global typography tokens */
+.type-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 1.75rem + 1.8vw, 3.25rem); /* ~36px mobile -> 52px desktop */
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.type-section {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.35rem + 1.15vw, 2.45rem); /* ~28px mobile -> 39px desktop */
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem); /* 16-17px */
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; /* ~11.5px */
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle registration corners for primary preview frames */
 .atelier-grid-frame {
   position: relative;
 }
@@ -130,7 +161,7 @@
   width: 9px;
   height: 9px;
   pointer-events: none;
-  border-color: rgba(22, 22, 20, 0.34);
+  border-color: rgba(22, 22, 20, 0.28);
 }
 .atelier-grid-frame::before {
   top: -1px;
@@ -145,7 +176,7 @@
   border-right: 1px solid;
 }
 
-/* Crisp atelier form inputs */
+/* Crisp form inputs */
 .ed-field {
   width: 100%;
   min-height: 46px;
@@ -154,12 +185,12 @@
   background-color: #ffffff;
   color: var(--ink);
   padding: 0.65rem 0.85rem;
-  font-size: 14px;
+  font-size: 15px;
   transition: border-color 140ms ease;
 }
 
 .ed-field::placeholder {
-  color: #7f7c75;
+  color: #77746d;
 }
 
 .ed-field:hover {
@@ -176,12 +207,11 @@
   border-color: var(--clay);
 }
 
-/* Understated ruled link */
 .text-rule-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(22, 22, 20, 0.32);
+  text-decoration-color: rgba(22, 22, 20, 0.34);
   transition: text-decoration-color 150ms ease, color 150ms ease;
 }
 
@@ -213,6 +243,15 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Native modal scroll containment (prevents page scrolling under open CRM dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 html.lenis,

@@ -121,7 +121,7 @@ export async function createLead(
 ): Promise<{ lead: LeadRecord; storage: StorageBackend }> {
   const referenceId = generateReferenceId();
   const defaultPublicNote =
-    "Enquiry received. I will read through your notes and reply within one working day.";
+    "Enquiry received. We will review your notes and follow up directly.";
   const kindPrefix =
     input.projectKind === "existing"
       ? "[Existing improvement]\n"

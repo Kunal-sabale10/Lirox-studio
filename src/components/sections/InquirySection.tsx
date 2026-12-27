@@ -20,18 +20,20 @@ export function InquirySection({
     >
       <div className="wrap">
         <SectionHeader
-          section="07"
+          section="06"
           label="Start a project"
-          meta="Replies within one working day"
+          meta="Direct enquiry"
           headingId="inquire-heading"
-          title="Send a brief and get a written scope."
-          aside="Select the type of project, share a few lines on what isn't working today, and receive a plain response with realistic dates and pricing in INR or USD."
+          title="Tell us what you need to build."
+          aside="Share a short overview of your business and goals. We review every enquiry directly and follow up with practical next steps and a quote in INR or USD."
         />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="space-y-8 lg:col-span-4">
-            <div className="space-y-3 text-[14px]">
-              <p className="font-mono text-[10.5px] text-[#66645e]">Direct contact</p>
+            <div className="space-y-3.5 text-[15.5px]">
+              <p className="text-[13px] font-semibold text-[#615f59]">
+                Direct contact
+              </p>
               <a
                 href={`mailto:${STUDIO_CONFIG.email}`}
                 className="flex items-center gap-2.5 text-[#161614] hover:text-[#182d26]"
@@ -63,30 +65,19 @@ export function InquirySection({
               </a>
             </div>
 
-            <div className="border-t border-[#161614]/12 pt-6 text-[13.5px] leading-relaxed text-[#4d4c47]">
-              <p className="font-mono text-[10.5px] text-[#66645e]">
-                What happens after sending
+            <div className="border-t border-[#161614]/12 pt-6 text-[14.5px] leading-relaxed text-[#484742]">
+              <p className="text-[13px] font-semibold text-[#615f59]">
+                Already submitted an enquiry?
               </p>
-              <ol className="mt-3 space-y-2">
-                <li>
-                  <span className="mr-2 font-mono text-[10.5px] text-[#9c4a2d]">01</span>
-                  You get a reference ID immediately.
-                </li>
-                <li>
-                  <span className="mr-2 font-mono text-[10.5px] text-[#9c4a2d]">02</span>
-                  I review your brief and reply {STUDIO_CONFIG.responseTime}.
-                </li>
-                <li>
-                  <span className="mr-2 font-mono text-[10.5px] text-[#9c4a2d]">03</span>
-                  We agree on scope and a fixed quote before starting.
-                </li>
-              </ol>
-            </div>
-
-            <div className="border-t border-[#161614]/12 pt-5 text-[12.5px] text-[#66645e]">
-              <p>Already submitted a brief?</p>
-              <Link href="/track" className="text-rule-link mt-1 inline-block text-[#182d26]">
-                Check status on /track →
+              <p className="mt-2">
+                Use your reference ID and email address to check the latest
+                status update.
+              </p>
+              <Link
+                href="/track"
+                className="text-rule-link mt-2 inline-block font-medium text-[#182d26]"
+              >
+                Track your enquiry →
               </Link>
             </div>
           </div>
