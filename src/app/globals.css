@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Contemporary Digital Atelier — Mineral Paper, Forest Ink & Clay */
+  --bg: #f7f5f0;
+  --bg-subtle: #edeae3;
+  --bg-white: #ffffff;
+
+  --ink: #161614;
+  --ink-secondary: #4d4c47;
+  --ink-muted: #66645e; /* >= 5.4:1 contrast on #f7f5f0 */
+
+  --rule: rgba(22, 22, 20, 0.12);
+  --rule-strong: rgba(22, 22, 20, 0.25);
+
+  /* Primary brand ink: Deep Forest Green */
+  --accent: #182d26;
+  --accent-hover: #0f1f1a;
+  --accent-tint: #e5ece9;
+
+  /* Restrained contrasting accent: Warm Clay (indices, markers, small states) */
+  --clay: #9c4a2d;
+  --clay-tint: #f4e9e4;
+
+  /* Software status tones (strictly inside UI demonstrations & /track) */
+  --status-ok: #1f533c;
+  --status-ok-bg: #e5eee9;
+  --status-warn: #8c4527;
+  --status-warn-bg: #f4e9e4;
+  --status-info: #27445d;
+  --status-info-bg: #e8eef3;
+
+  --content-max: 1360px;
+  --nav-height: 64px;
+
+  scrollbar-color: #b8b3a8 var(--bg);
+  accent-color: var(--accent);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b8b3a8;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+
+  --color-paper: #f7f5f0;
+  --color-stone: #edeae3;
+  --color-ink: #161614;
+  --color-forest: #182d26;
+  --color-clay: #9c4a2d;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.56;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #f7f5f0;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+/* Subtle paper grain hairline background for editorial depth (static, zero animation) */
+.atelier-grid-frame {
+  position: relative;
+}
+.atelier-grid-frame::before,
+.atelier-grid-frame::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: rgba(22, 22, 20, 0.34);
+}
+.atelier-grid-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.atelier-grid-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Crisp atelier form inputs */
+.ed-field {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid rgba(22, 22, 20, 0.22);
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: var(--ink);
+  padding: 0.65rem 0.85rem;
+  font-size: 14px;
+  transition: border-color 140ms ease;
+}
+
+.ed-field::placeholder {
+  color: #7f7c75;
+}
+
+.ed-field:hover {
+  border-color: rgba(22, 22, 20, 0.45);
+}
+
+.ed-field:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.ed-field:is(:user-invalid, .field-invalid) {
+  border-color: var(--clay);
+}
+
+/* Understated ruled link */
+.text-rule-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(22, 22, 20, 0.32);
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.text-rule-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
